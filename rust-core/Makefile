@@ -11,15 +11,15 @@ init:
 	cargo install cargo-post
 
 build:
-	# cargo post build --release --target aarch64-apple-darwin
-	# cargo post build --release --target x86_64-apple-darwin
+	cargo post build --release --target aarch64-apple-darwin
+	cargo post build --release --target x86_64-apple-darwin
 	cargo post build --release --target x86_64-unknown-linux-gnu
 	cargo post build --release --target aarch64-unknown-linux-gnu
 	cargo post build --release --target x86_64-unknown-linux-musl
 	cargo post build --release --target aarch64-unknown-linux-musl
 
-	# cargo run --features=uniffi/cli --bin uniffi-bindgen generate --library target/aarch64-apple-darwin/release/librust_core.dylib --language python --out-dir python/
-	# uniffi-bindgen-go -o go/pkg src/rust-core.udl
+# 	cargo run --features=uniffi/cli --bin uniffi-bindgen generate --library target/aarch64-apple-darwin/release/librust_core.dylib --language python --out-dir python/
+# 	uniffi-bindgen-go -o go/pkg src/rust-core.udl
 	cp target/aarch64-apple-darwin/release/librust_core.dylib python/
 	cp target/aarch64-apple-darwin/release/librust_core.dylib go/
 	cp target/aarch64-apple-darwin/release/librust_core.a go/pkg/lib
@@ -27,7 +27,8 @@ build:
 	cp bindings.h go/
 
 run-python:
-	python python/main.py
+# 	python3 python/main.py
+	echo Python not migrated yet
 
 run-go:
 	$(MAKE) -C go run
