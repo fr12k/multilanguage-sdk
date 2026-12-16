@@ -45,9 +45,12 @@ fn main() ->  Result<(), Box<dyn std::error::Error>> {
         println!("Checking for file: {}", release_file.display());
 
         if release_file.exists() {
-            // Create the new file name and copy it to `go/pkg/api`
-            let new_file_name = format!("librust_core_{}.a", dir_name);
-            let new_file_path = output_dir.join(new_file_name);
+            // One archive per target directory: a `-L` that points at a shared
+            // directory exposes every platform's archive to the Go toolchain,
+            // and the Apple ones carry __LLVM,__bitcode sections that cgo rejects.
+            let target_out_dir = output_dir.join("lib").join(dir_name.as_ref());
+            fs::create_dir_all(&target_out_dir)?;
+            let new_file_path = target_out_dir.join("librust_core.a");
 
             // Debug output for the copy operation
             println!("Copying to: {}", new_file_path.display());
